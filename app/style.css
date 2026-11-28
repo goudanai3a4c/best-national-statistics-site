@@ -272,10 +272,12 @@ table.rank th:first-child, table.rank td:first-child { text-align: center; }
 table.rank th.l, table.rank td.l { text-align: left; }
 table.rank th.sortable { cursor: pointer; }
 table.rank th.sortable:hover { color: var(--blue); }
-table.rank th .arrow { color: var(--blue); font-size: 10px; }
+table.rank th.sorted { color: var(--blue); }
+table.rank th .arrow { display: inline-block; color: var(--blue); line-height: 0; vertical-align: 1px; }
+table.rank th .arrow svg { display: block; }
 table.rank td {
   text-align: right;
-  padding: 11px 10px;
+  padding: 9px 10px;
   font-size: 15px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.045);
   white-space: nowrap;

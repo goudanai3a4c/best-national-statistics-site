@@ -162,8 +162,14 @@
     });
 
     function th(label, k, cls) {
-      var arrow = rankState.sortKey === k ? ' <span class="arrow">' + (rankState.sortDir === -1 ? '▼' : '▲') + '</span>' : '';
-      return '<th class="sortable ' + (cls || '') + '" data-sort="' + k + '">' + label + arrow + '</th>';
+      var active = rankState.sortKey === k;
+      // SF-Symbols-style chevron (stroked, round caps) — points down for
+      // descending, up for ascending; only the sorted column carries one.
+      var chev = rankState.sortDir === -1
+        ? '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1.2 1.2 5 4.8 8.8 1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1.2 4.8 5 1.2 8.8 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var arrow = active ? ' <span class="arrow">' + chev + '</span>' : '';
+      return '<th class="sortable' + (active ? ' sorted' : '') + ' ' + (cls || '') + '" data-sort="' + k + '">' + label + arrow + '</th>';
     }
     var head = '<thead><tr><th>#</th>' + th('Country', 'name', 'l') + '<th class="l">Capital</th>' +
       th('Population', 'pop') + th('GDP', 'gdp') + th('Per capita', 'gdpPerCapita') +
