@@ -240,9 +240,7 @@
       var pa = (va / sum) * 100;
       return '<div class="share-row"><div class="s-head"><span>' + label + '</span>' +
         '<span class="s-val num">' + fmtPct(va / sum) + ' · ' + fmtPct(vb / sum) + '</span></div>' +
-        '<div class="sharebar"><span class="seg-a" style="width:' + pa + '%"></span><span class="seg-b" style="width:' + (100 - pa) + '%"></span></div>' +
-        '<div class="legend"><span><span class="dot seg-a"></span>' + esc(a.name) + ' — ' + m.format(va) + '</span>' +
-        '<span><span class="dot seg-b"></span>' + esc(b.name) + ' — ' + m.format(vb) + '</span></div></div>';
+        '<div class="sharebar"><span class="seg-a" style="width:' + pa + '%"></span><span class="seg-b" style="width:' + (100 - pa) + '%"></span></div></div>';
     }
 
     viewEl.innerHTML =
@@ -254,11 +252,12 @@
         '<select id="cmpB" class="picker" aria-label="Second country">' + countryOptions(b.name) + '</select>' +
       '</div>' +
       sameNote +
-      '<section class="card">' + rowsHtml + '</section>' +
-      '<section class="card"><h2 class="card-title">Share of the pair</h2>' +
-        '<p class="card-sub">How the two split their combined totals between them.</p>' +
-        shareRow('Population', 'pop') + shareRow('GDP', 'gdp') +
-        '<p class="caption">' + esc(sourceCaption('gdp')) + '</p></section>';
+      '<section class="card">' + rowsHtml +
+        '<div class="share-block"><div class="share-head"><h2 class="card-title">Share of the pair</h2>' +
+          '<div class="share-key"><span><span class="dot seg-a"></span>' + esc(a.name) + '</span>' +
+          '<span><span class="dot seg-b"></span>' + esc(b.name) + '</span></div></div>' +
+          shareRow('Population', 'pop') + shareRow('GDP', 'gdp') +
+          '<p class="caption">' + esc(sourceCaption('gdp')) + '</p></div></section>';
 
     document.getElementById('cmpA').addEventListener('change', function (e) { cmpState.a = e.target.value; renderCompare(); });
     document.getElementById('cmpB').addEventListener('change', function (e) { cmpState.b = e.target.value; renderCompare(); });
