@@ -445,3 +445,38 @@ td.capital { color: var(--grey); font-size: 13.5px; }
   .tabbar a svg { width: 24px; height: 24px; }
   .tabbar a.active { color: var(--blue); }
 }
+
+/* ---------- polish round 3: slimmer rankings cover (desktop only) ----------
+   The cover screenshot showed just one full table row: the title block,
+   the tall chart card and loose spacing ate ~700px above the table.
+   These rules tighten only the rankings view (.rk) on wide screens so
+   the table head rises and the top rows make the cover. Phones keep
+   the exact layout they had. */
+
+@media (min-width: 701px) {
+  .rk .view-title { font-size: 27px; margin: 0 0 4px; }
+  .rk .view-sub { font-size: 15px; max-width: 900px; margin-bottom: 10px; }
+  .rk .hero-grid .card { padding: 15px 18px; margin-bottom: 12px; }
+  .rk .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .rk .card-head .card-title { font-size: 17px; margin: 0; }
+  .rk .card-head .card-sub { margin: 0; white-space: nowrap; }
+  .rk .chart-strip { height: 144px; }
+  .rk .caption { font-size: 12px; margin-top: 7px; }
+  .rk .hero-grid { grid-template-columns: 1.62fr 1fr; gap: 16px; }
+  .rk .mini-tiles { gap: 14px; }
+  .rk .mini-tile { padding: 11px 13px; }
+  .rk .mini-tile .t-num { font-size: 22px; }
+  .rk .mini-tile .t-cap { margin-top: 1px; }
+  .rk .mini-tile .t-note { margin-top: 3px; }
+  .rk .controls { margin-bottom: 8px; }
+  .rk .search { padding: 8px 14px; }
+  .rk .table-card { padding-top: 4px; }
+  .rk table.rank th { padding: 10px 10px 8px; }
+  .rk table.rank td { padding: 8px 10px; }
+}

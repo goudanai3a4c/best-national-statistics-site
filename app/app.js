@@ -94,12 +94,13 @@
     var avgLife = totalOf('life') / ALL.length;
 
     viewEl.innerHTML =
+      '<div class="rk">' +
       '<h1 class="view-title">National statistics, at a glance.</h1>' +
       '<p class="view-sub">The 30 most populous countries ranked and compared — population, economy, health and land, in one place.</p>' +
       '<div class="hero-grid">' +
         '<section class="card">' +
-          '<h2 class="card-title">Population — Top 10</h2>' +
-          '<p class="card-sub">Millions of people, ' + DATA.meta.metricYears.pop.year + '</p>' +
+          '<div class="card-head"><h2 class="card-title">Population — Top 10</h2>' +
+          '<p class="card-sub">Millions of people, ' + DATA.meta.metricYears.pop.year + '</p></div>' +
           '<canvas id="rankChart" class="chart chart-strip"></canvas>' +
           '<p class="caption">' + esc(sourceCaption('pop')) + '</p>' +
         '</section>' +
@@ -119,7 +120,8 @@
         '</div>' +
       '</div>' +
       '<section class="card table-card"><table class="rank" id="rankTable"></table>' +
-      '<p class="caption" id="rankCount"></p></section>';
+      '<p class="caption" id="rankCount"></p></section>' +
+      '</div>';
 
     requestAnimationFrame(function () {
       var canvas = document.getElementById('rankChart');
