@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Atlas Stats — rankings, head-to-head comparisons, country profiles and charts for the 30 most populous countries. Population, GDP, life expectancy and land, from UN and World Bank figures.">
+<meta name="theme-color" content="#f5f5f7">
+<title>Atlas Stats — National Statistics Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#/rankings">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9S14.8 18.4 12 21c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span class="brand-name">Atlas Stats</span>
+    </a>
+    <nav class="topnav-links" aria-label="Primary">
+      <a href="#/rankings" data-nav="rankings">Rankings</a>
+      <a href="#/compare" data-nav="compare">Compare</a>
+      <a href="#/country/India" data-nav="country">Country</a>
+      <a href="#/charts" data-nav="charts">Charts</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="segmented-wrap">
+    <div class="segmented" role="tablist" aria-label="Views">
+      <a href="#/rankings" data-nav="rankings" role="tab">Rankings</a>
+      <a href="#/compare" data-nav="compare" role="tab">Compare</a>
+      <a href="#/country/India" data-nav="country" role="tab">Country</a>
+      <a href="#/charts" data-nav="charts" role="tab">Charts</a>
+    </div>
+  </div>
+
+  <noscript><p style="color:#6e6e73;font-size:15px;margin:0 0 20px">Atlas Stats draws its tables and charts with JavaScript — please enable it to explore the data.</p></noscript>
+
+  <main id="view" class="view"></main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</div>
+
+<nav class="tabbar" aria-label="Primary">
+  <a href="#/rankings" data-nav="rankings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>Rankings</span>
+  </a>
+  <a href="#/compare" data-nav="compare">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 0)"/></svg>
+    <span>Compare</span>
+  </a>
+  <a href="#/country/India" data-nav="country">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9S14.8 18.4 12 21c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>Country</span>
+  </a>
+  <a href="#/charts" data-nav="charts">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l5-6 4 3 6-8 3 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Charts</span>
+  </a>
+</nav>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
